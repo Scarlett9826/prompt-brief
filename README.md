@@ -31,6 +31,14 @@
 
 壳不变，词按域换。混合任务取并集，但审查轴不超过五个。
 
+## 快速开始
+
+1. 把仓库地址丢给模型。
+2. 说：`读这个仓库的 SKILL.md，按《使用协议》跟我做。`
+3. 给它一句想法，回答十道选择题，拿走那个代码块。
+
+完整的会话形状见 [`examples/transcript.md`](examples/transcript.md)——一句想法、十道题、一个代码块，中间没有客套。
+
 ## 怎么用
 
 **方式一：让模型读仓库**（推荐）
@@ -85,7 +93,8 @@ cp -R prompt-brief ~/.agents/skills/
 | [`references/vibe-coding-notes.md`](references/vibe-coding-notes.md) | 分诊表、五层流水线、规划型 prompt |
 | [`references/phrase-bank.md`](references/phrase-bank.md) | 中英双语句式库（视觉 / 代码 / 研究 / 文档） |
 | [`references/case-notes.md`](references/case-notes.md) | 四条真实 prompt 的逐句拆解 |
-| [`examples/`](examples/) | 生成结果长什么样（视觉 / 研究 / 代码） |
+| [`examples/`](examples/) | 一次完整会话（[transcript](examples/transcript.md)）+ 三条成品（[sample-outputs](examples/sample-outputs.md)） |
+| [`docs/methodology.md`](docs/methodology.md) | 方法论文档：为什么这样写、三个杠杆、面试怎么讲 |
 | [`scripts/prompt_lint.py`](scripts/prompt_lint.py) | 结构检查，支持 `--domain code` 等 |
 
 ## 三条取舍
@@ -93,6 +102,10 @@ cp -R prompt-brief ~/.agents/skills/
 - **为什么是五段**：少了不成契约，多了人就不填了。五段正好覆盖"要什么、凭什么、怎么躲、谁验收、什么时候停"。
 - **为什么按域换词而不是按域换模板**：壳一样的 brief 才能复用；真正变的是"什么叫真"，不是结构。
 - **为什么只输出一个代码块**：你要的是能粘走的东西，不是设计说明。解释放在仓库里，不放在结果旁边。
+
+## 方法论文档
+
+[`docs/methodology.md`](docs/methodology.md) 讲的是"为什么"：三层失效、合同四要素、三条杠杆、分诊五问、八个反模式，以及一段可以直接用的 90 秒面试讲法。仓库讲怎么做，文档讲为什么这么做。
 
 ## 不适合什么
 
