@@ -89,7 +89,7 @@ A prompt brief generator: one idea in, ten multiple-choice questions, one paste-
 cp -R prompt-brief ~/.agents/skills/
 ```
 
-之后在支持 skill 的客户端里直接说"帮我写个 XX 的 prompt"，它会自动走问答。
+也可以从 [Releases](https://github.com/Scarlett9826/prompt-brief/releases) 下载打包好的 `prompt-brief.skill` 直接安装。装好之后，在支持 skill 的客户端里说"帮我写个 XX 的 prompt"，它会自动走问答。
 
 **方式三：自己读**
 
