@@ -4,7 +4,41 @@
 
 适用四类活儿：**3D / 视频**、**代码**、**研究 / 咨询**、**文档 / 写作**。
 
+A prompt brief generator: one idea in, ten multiple-choice questions, one paste-ready prompt out.
+
+[![lint](https://github.com/Scarlett9826/prompt-brief/actions/workflows/lint.yml/badge.svg)](https://github.com/Scarlett9826/prompt-brief/actions/workflows/lint.yml)
+
 > **给模型**：先读 [`SKILL.md`](SKILL.md) 的《使用协议》；需要题库读 [`references/interview-form.md`](references/interview-form.md)，需要分域取词读 [`references/domain-profiles.md`](references/domain-profiles.md)。这三个文件够用，其余按需。
+
+<details>
+<summary><b>生成出来长什么样（点开看一条完整的）</b></summary>
+
+```
+【角色设定与终极目标】
+使用 Blender，以电影实拍级的标准，复原 1930 年代上海外滩的夜景。目标产出 60 秒 4K 连续镜头
+（南京路路口走到外滩江边）、完整工程、迭代记录。
+
+【考据与法则约束（防作弊）】
+研究老照片、公共租界工部局档案、建筑图纸与同期电影胶片，确定楼体立面、招牌字体、路灯形制
+与电车线路。冲突时以照片为准，不确定处标注来源。资产从素材库与程序化生成里取，招牌、车体
+这类精细件不要让模型硬做。禁止二维拼接与后期滤镜糊弄，街景必须建立在真实三维空间之上。
+
+【留白与细节聚焦（扬长避短）】
+不需要出现人物特写与手部动作，但必须通过雨后的湿路面反光、招牌的褪色与缺字、电车轨道的
+高光、墙角的积水与烟头、半开的店门，体现"刚有人走过"。
+
+【工作流与多Agent审查机制】
+启动多个独立的子 Agent，按历史还原、材质、光照、镜头语言分工。把成片切成 6 段盲测，
+判断是实拍还是 CG，并解释原因。
+
+【反早退与闭环承诺】
+在子 Agent 全部判成实拍之前，不要主动结束任务，充分利用持续模式的时间与算力。
+受工具限制做不到的部分明说，不要假装完成。交付工程、成片、每轮迭代记录。
+```
+
+其余三条（研究、代码、视觉）见 [`examples/sample-outputs.md`](examples/sample-outputs.md)。
+
+</details>
 
 ## 它解决什么
 
