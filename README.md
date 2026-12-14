@@ -94,7 +94,7 @@ cp -R prompt-brief ~/.agents/skills/
 | [`references/phrase-bank.md`](references/phrase-bank.md) | 中英双语句式库（视觉 / 代码 / 研究 / 文档） |
 | [`references/case-notes.md`](references/case-notes.md) | 四条真实 prompt 的逐句拆解 |
 | [`examples/`](examples/) | 一次完整会话（[transcript](examples/transcript.md)）+ 三条成品（[sample-outputs](examples/sample-outputs.md)） |
-| [`docs/methodology.md`](docs/methodology.md) | 方法论文档：为什么这样写、三个杠杆、面试怎么讲 |
+| [`docs/methodology.md`](docs/methodology.md) | 十条优先级最高的动作，一页纸 |
 | [`scripts/prompt_lint.py`](scripts/prompt_lint.py) | 结构检查，支持 `--domain code` 等 |
 
 ## 三条取舍
@@ -103,9 +103,9 @@ cp -R prompt-brief ~/.agents/skills/
 - **为什么按域换词而不是按域换模板**：壳一样的 brief 才能复用；真正变的是"什么叫真"，不是结构。
 - **为什么只输出一个代码块**：你要的是能粘走的东西，不是设计说明。解释放在仓库里，不放在结果旁边。
 
-## 方法论文档
+## 十条
 
-[`docs/methodology.md`](docs/methodology.md) 讲的是"为什么"：三层失效、合同四要素、三条杠杆、分诊五问、八个反模式，以及一段可以直接用的 90 秒面试讲法。仓库讲怎么做，文档讲为什么这么做。
+[`docs/methodology.md`](docs/methodology.md) 是一页纸的优先级清单：先写验收、禁止配替代、把判决权交出去、分段判、写死停止条件。前三条不过，后面白搭。
 
 ## 不适合什么
 
