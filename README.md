@@ -57,7 +57,7 @@ cp -R cinematic-3d-prompting ~/.agents/skills/
 （十题，三轮）
 
 它：已按 Blender / 电影实拍 / 六段盲测生成，可直接粘贴。
-    ```（四百字的 prompt）```
+    〔四百字的 prompt，一个代码块，粘走就能跑〕
 ```
 
 ## 仓库地图
