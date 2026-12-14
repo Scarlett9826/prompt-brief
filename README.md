@@ -1,22 +1,35 @@
 # 一句话想法 → 一条能直接粘走的 prompt
 
-给长时程生成任务用的 prompt 简报机。你说一句"我想做 XX"，它问你十个带选项的问题，然后吐出一条四百字的 prompt，粘到任何 agent 里就能跑几小时。
+给长时程任务用的 prompt 简报机。你说一句"我想做 XX"，它问你十个带选项的问题，然后吐出一条四百字的 prompt，粘到任何 agent 里就能跑几小时。
 
-> **给模型**：先读 [`SKILL.md`](SKILL.md) 的《使用协议》一节；需要题库时读 [`references/interview-form.md`](references/interview-form.md)。这两个文件够用，其余按需。
+适用四类活儿：**3D / 视频**、**代码**、**研究 / 咨询**、**文档 / 写作**。
+
+> **给模型**：先读 [`SKILL.md`](SKILL.md) 的《使用协议》；需要题库读 [`references/interview-form.md`](references/interview-form.md)，需要分域取词读 [`references/domain-profiles.md`](references/domain-profiles.md)。这三个文件够用，其余按需。
 
 ## 它解决什么
 
-大多数 prompt 只在描述画面，不描述验收。所以模型给你一个"看起来还行"的版本就收工了——它没有说谎，是 brief 里本来就没写什么叫做完。
+大多数 prompt 只在描述画面或功能，不描述验收。所以模型给你一个"看起来还行"的版本就收工了——它没有说谎，是 brief 里本来就没写什么叫做完。
 
 这个项目把 prompt 当成**给剧组下的 brief**：目标、证据、验收、资源、交付，一条不缺。
 
-**第一版就按能直接用的标准来。** 不是先出个 v0 试水——brief 一次写全，画面才值得反复重渲。什么时候进第二轮，由你说了算：你说不行，它才走追加流程。
+**第一版就按能直接用的标准来。** 不是先出个 v0 试水——brief 一次写全，成品才值得反复重做。什么时候进第二轮，由你说了算：你说不行，它才走追加流程。
 
 三个判断：
 
-1. **真实感来自可检查的条款，不来自形容词。**"照片级"没有信息，"远景色偏变冷、对比度下降"才有。
-2. **验收必须外置。**让子 Agent 做"实拍还是 CG"的二选一，比让它打分管用；打分会漂移，二分类不会。
-3. **不给它说"做不到"的出路，它会假装做到。**加雾、贴图、把镜头切走——都是"完成"的一种。
+1. **"真"在每个域里是具体的东西。** 视觉是摄影物理成立，代码是能跑能改能测，研究是可复算有出处，文档是具体到能指认。写不出这个"具体"，就只有形容词。
+2. **验收必须外置。** 让子 Agent 做二选一——"实拍还是 CG""人写的还是 AI 写的"——比让它打分管用；打分会漂移，二分类不会。
+3. **不给它说"做不到"的出路，它会假装做到。** 加雾、贴图、mock 数据、漂亮话——都是"完成"的一种。
+
+## 四个域
+
+| 域 | 真实 = | 典型的假 | 审查轴 |
+|---|---|---|---|
+| 视觉 / 3D | 摄影物理成立 | 像游戏、像模型 | 历史 / 结构 / 材质 / 光照 / 镜头 |
+| 代码 | 能跑、能改、能测 | 看起来对，跑不起来 | 能跑 / 边界 / 可维护 / 安全 |
+| 研究 / 咨询 | 可复算、有出处 | 听起来很专业 | 口径 / 论证 / 反方 / 可执行 |
+| 文档 / 写作 | 具体到能指认 | 正确的废话 | 具体 / 结构 / 语气 / 可删 |
+
+壳不变，词按域换。混合任务取并集，但审查轴不超过五个。
 
 ## 怎么用
 
@@ -31,7 +44,7 @@
 **方式二：装成本地 skill**
 
 ```bash
-cp -R cinematic-3d-prompting ~/.agents/skills/
+cp -R prompt-brief ~/.agents/skills/
 ```
 
 之后在支持 skill 的客户端里直接说"帮我写个 XX 的 prompt"，它会自动走问答。
@@ -64,20 +77,21 @@ cp -R cinematic-3d-prompting ~/.agents/skills/
 
 | 路径 | 内容 |
 |---|---|
-| [`SKILL.md`](SKILL.md) | 使用协议、两条路线、两套骨架、失败模式对照表、自检 |
+| [`SKILL.md`](SKILL.md) | 使用协议、认域、两套骨架、失败模式对照表、自检 |
 | [`references/interview-form.md`](references/interview-form.md) | 五段输出壳、16 槽题库、选项→条款翻译表 |
+| [`references/domain-profiles.md`](references/domain-profiles.md) | 四个域各自的基准、禁令、短板、盲测句、翻车条款 |
 | [`references/one-shot-template.md`](references/one-shot-template.md) | 冷启动十段模板 + 填满的示例 |
-| [`references/followup-playbook.md`](references/followup-playbook.md) | 追加 prompt、12 种症状处方、升级阶梯 |
-| [`references/case-notes.md`](references/case-notes.md) | 四条真实 prompt 的逐句拆解 |
+| [`references/followup-playbook.md`](references/followup-playbook.md) | 追加 prompt、症状处方、升级阶梯 |
 | [`references/vibe-coding-notes.md`](references/vibe-coding-notes.md) | 分诊表、五层流水线、规划型 prompt |
-| [`references/phrase-bank.md`](references/phrase-bank.md) | 中英双语句式库 |
-| [`examples/`](examples/) | 生成结果长什么样 |
-| [`scripts/prompt_lint.py`](scripts/prompt_lint.py) | 查结构缺项、空话、没填的括号 |
+| [`references/phrase-bank.md`](references/phrase-bank.md) | 中英双语句式库（视觉 / 代码 / 研究 / 文档） |
+| [`references/case-notes.md`](references/case-notes.md) | 四条真实 prompt 的逐句拆解 |
+| [`examples/`](examples/) | 生成结果长什么样（视觉 / 研究 / 代码） |
+| [`scripts/prompt_lint.py`](scripts/prompt_lint.py) | 结构检查，支持 `--domain code` 等 |
 
 ## 三条取舍
 
 - **为什么是五段**：少了不成契约，多了人就不填了。五段正好覆盖"要什么、凭什么、怎么躲、谁验收、什么时候停"。
-- **为什么是三问而不是三十问**：一次问超过四个问题，用户就开始敷衍。剩下的槽位给默认值，交付时标出来。
+- **为什么按域换词而不是按域换模板**：壳一样的 brief 才能复用；真正变的是"什么叫真"，不是结构。
 - **为什么只输出一个代码块**：你要的是能粘走的东西，不是设计说明。解释放在仓库里，不放在结果旁边。
 
 ## 不适合什么

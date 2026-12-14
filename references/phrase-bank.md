@@ -118,3 +118,26 @@
 | 保留现有的构图与运镜，只改〔X〕。 | Keep the framing and camera work; change only 〔X〕. |
 | 不要为了〔真实感〕牺牲〔史实准确性〕。 | Don't trade 〔historical accuracy〕 for 〔realism〕. |
 | 同一个问题连续两轮没改善，就换方法，不要重复同一条指令。 | If the same note fails twice, change the method, not the wording. |
+
+## L. 代码
+
+| 中文 | English |
+|---|---|
+| 以生产级的标准实现〔模块〕，边界、错误处理、日志、测试齐全。 | Ship 〔module〕 at production quality: edge cases, error handling, logging and tests included. |
+| 先读现有代码与官方文档〔版本〕，按现有风格与抽象层级写。 | Read the existing code and the docs for 〔version〕 first; match the current style and abstraction level. |
+| 不确定的 API 标注版本并给出处，不要编。 | Cite the version for any uncertain API; do not invent one. |
+| 禁止 mock、硬编码或假数据让流程跑通。 | No mocks, hardcoding or fake data to make the path pass. |
+| 禁止改测试让它通过，禁止吞异常。 | Don't edit tests to pass, don't swallow exceptions. |
+| 只改〔文件 / 模块〕，其他不动；每步可回退。 | Touch only 〔file / module〕; leave the rest alone; every step revertible. |
+| 先写失败用例，再写实现。 | Write the failing test first, then the implementation. |
+
+## M. 研究 / 文档
+
+| 中文 | English |
+|---|---|
+| 每个数字标明来源、口径与时点。 | Every number carries a source, a definition and a date. |
+| 每个判断配一个可执行的动作。 | Every claim ends in an action someone could take. |
+| 不确定的地方标注不确定性，不要用漂亮话补位。 | Flag uncertainty; don't paper over it with good prose. |
+| 用一个具体场景开篇，不要从宏观趋势起手。 | Open on a concrete scene, not on a macro trend. |
+| 删掉所有形容词后仍然成立的句子才算数。 | A sentence counts only if it survives deleting every adjective. |
+| 目标读者是〔谁〕，他读完会问的第一个问题是〔什么〕。 | The reader is 〔who〕; the first question they'll ask is 〔what〕. |
